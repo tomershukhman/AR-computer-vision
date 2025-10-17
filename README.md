@@ -16,25 +16,23 @@ This project implements a planar Augmented Reality (AR) system that recognizes a
 ### Project Structure
 
 ```
-planar-ar/
-├── common/
-│   ├── Template matching parameters (RANSAC, MIN_GOOD_MATCH_POINTS)
-│   ├── Calibration constants
-│   ├── Input paths (video, template, calibration images)
-│   ├── Calibration functions
-│   └── SIFT and template matching functions
-├── part1_config/
-├── part2_config/
-├── part3_config/
-├── perspective_transform.py
-├── cube_planar_AR.py
-└── Planer_AR.py
+AR-computer-vision/
+├── common/                         # shared configuration, calibration, template-matching utilities
+├── perspective_warping_projection/ # part 1 configuration and validation helpers
+├── cube_projection/                # part 2 configuration, rendering, and validation helpers
+├── object_projections/             # part 3 configuration, rendering, and model transforms
+├── perspective_warping.py          # part 1 entry point: planar overlay
+├── cube_planar_AR.py               # part 2 entry point: cube augmentation
+├── planar_AR.py                    # part 3 entry point: 3D object augmentation
+├── calibration_images/             # chessboard photos for camera calibration
+├── template_images/                # template and overlay assets
+└── videos/                         # source videos and exported results
 ```
 
 ## Modules
 
-### Part 1: Perspective Transform
-**File:** `perspective_transform.py`
+### Part 1: Perspective Warping
+**File:** `perspective_warping.py`
 
 Performs perspective transformation of the template onto video frames.
 
@@ -124,7 +122,7 @@ Projects a 3D cube onto a specific location on the recognized template.
 ---
 
 ### Part 3: 3D Object Projection
-**File:** `Planer_AR.py`
+**File:** `planar_AR.py`
 
 Projects a sophisticated 3D object (statue) onto the recognized template.
 
@@ -239,22 +237,23 @@ argmin Σᵢ ||pᵢ - project(K, R, t, Pᵢ)||²
 ## Usage
 
 ```bash
-# Part 1: Perspective Transform
-python perspective_transform.py
+# Part 1: Perspective Warping
+python perspective_warping.py
 
 # Part 2: Cube Projection
 python cube_planar_AR.py
 
 # Part 3: 3D Object Projection
-python Planer_AR.py
+python planar_AR.py
 ```
 
 ## Configuration
 
-Each part has its own configuration folder with:
-- Output video paths
-- Part-specific constants
-- Custom functions
+Each part has its own configuration module:
+- `perspective_warping_projection/` for overlay assets, thresholds, and validation checks
+- `cube_projection/` for cube dimensions, rendering utilities, and validation
+- `object_projections/` for 3D model paths, rendering settings, and pose transformations
+- Shared parameters such as feature-matching thresholds and calibration paths live in `common/config.py`
 
 Common configuration includes:
 - RANSAC threshold
